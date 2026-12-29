@@ -4,6 +4,8 @@
         <title>CodeSprint</title>
         <link rel="stylesheet" href="style.css">
         <script src="script.js" defer></script>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
     <div class="quiz-container">
@@ -24,11 +26,14 @@
                 <h2>Question 1</h2>
                 <p>Time: 00:30</p>
             </div>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+
+            </div>
             <div class="question-card">
                 <h2>What is the output of this code?</h2>
-                <pre><code>
-                    let x = 5;
-                    console.log(x++);</code></pre>
+                <pre><code>let x = 5;
+console.log(x++);</code></pre>
                 <div class="options">
                     <label class="option">
                         <input type="radio" name="answer" value="A">
@@ -50,6 +55,7 @@
 
                 <button class="submit-btn">Submit Answer</button>
             </div>
+
         </div>
     </div>
 </body>

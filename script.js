@@ -8,3 +8,10 @@ startButton.addEventListener("click", function() {
     welcomeScreen.classList.add("hidden");
     quizScreen.classList.remove("hidden");
 });
+const topTimer = document.querySelector(".top-bar .timer");
+
+startButton.addEventListener("click", function() {
+    welcomeScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
+    topTimer.classList.add("hidden");
+});

@@ -74,10 +74,67 @@ button:active {
     margin: 0;
 }
 
-.quiz-screen {
-    display: none;
-}
 
 .hidden {
     display: none;
+}
+.quiz-screen {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #39245F;
+}
+
+.question-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(57, 36, 95, 0.12);
+}
+
+.question-card pre {
+    background-color: #F5F1FA;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background-color: #F5F1FA;
+    color: #39245F;
+    border: 1px solid #E6DDF2;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.option:hover {
+    background-color: #E6DDF2;
+}
+
+.option input {
+    accent-color: #5B3B88;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.submit-btn {
+    margin-top: 20px;
 }

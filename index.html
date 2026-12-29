@@ -6,27 +6,51 @@
         <script src="script.js" defer></script>
     </head>
     <body>
-        <div class="quiz-container">
-            <div class="top-bar">
-                <div class="high-scores">View High Scores</div>
-                <div class="timer">Time:00.00.75 </div>
-            </div>
-            <div class="welcome-content">
-                <h1>CodeSprint</h1>
-                <p>Learning to code one question at a time</p>
-                <button id="start-btn">Start Quiz</button>
-            </div>
+    <div class="quiz-container">
+
+        <div class="top-bar">
+            <div class="high-scores">View High Scores</div>
+            <div class="timer">Time: 00:00</div>
         </div>
+
+        <div class="welcome-content">
+            <h1>CodeSprint</h1>
+            <p>Learning to code one question at a time</p>
+            <button id="start-btn">Start Quiz</button>
+        </div>
+
         <div class="quiz-screen hidden">
-            <h2>What will this code print?</h2>
-            <p>Question 1</p>
-            <div class="options">
-                <button>Option A</button>
-                <button>Option B</button>
-                <button>Option C</button>
-                <button>Option D</button>
+            <div class="quiz-header">
+                <h2>Question 1</h2>
+                <p>Time: 00:30</p>
             </div>
-            <button>Submit answer</button>
+            <div class="question-card">
+                <h2>What is the output of this code?</h2>
+                <pre><code>
+                    let x = 5;
+                    console.log(x++);</code></pre>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="answer" value="A">
+                        <span>A. 5</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="answer" value="B">
+                        <span>B. 6</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="answer" value="C">
+                        <span>C. 4</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="answer" value="D">
+                        <span>D. Error</span>
+                    </label>
+                </div>
+
+                <button class="submit-btn">Submit Answer</button>
+            </div>
         </div>
-    </body>
+    </div>
+</body>
 </html>

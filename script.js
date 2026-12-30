@@ -1,9 +1,6 @@
 const startButton = document.querySelector("#start-btn");
-
 const welcomeScreen = document.querySelector(".welcome-content");
-
 const quizScreen = document.querySelector(".quiz-screen");
-
 const topTimer = document.querySelector(".top-bar .timer");
 
 startButton.addEventListener("click", function() {
@@ -11,7 +8,8 @@ startButton.addEventListener("click", function() {
     quizScreen.classList.remove("hidden");
     topTimer.classList.add("hidden");
 });
-//Array of questions(temporary)
+
+// Array of questions (temporary)
 const questions = [
     {
         question:"What is output of this code?",
@@ -49,14 +47,38 @@ const option1 = document.querySelector("#a");
 const option2 = document.querySelector("#b");
 const option3 = document.querySelector("#c");
 const option4 = document.querySelector("#d");
+const questionNumber = document.querySelector("#question-number");
+const progressBar = document.querySelector("#progress-bar");
 
 let currentQuestionIndex = 0;
 let currentQuestion = questions[currentQuestionIndex];
-    // Display question
+
+const submitButton = document.querySelector(".submit-btn");
+const answerOptions = document.querySelectorAll('input[name="answer"]');
+
+// Display question
 function displayQuestion(){
+    // Resetting previous questions
+    answerOptions.forEach(option => {
+        option.checked = false;
+        option.parentElement.classList.remove("correct", "incorrect");
+    });
+
+    // Loading new question
     currentQuestion = questions[currentQuestionIndex];
+
+    // Update question number
+    questionNumber.textContent = "Question " + (currentQuestionIndex + 1);
+    // Update progress bar
+    progressBar.style.width = ((currentQuestionIndex + 1) / questions.length) * 100 + "%";
+
+    // Clear previous feedback and explanation
+    document.querySelector("#feedback").textContent = "";
+    document.querySelector("#explanation").textContent = "";
+
     questionElement.textContent = currentQuestion.question;
     codeSnippet.textContent = currentQuestion.code;
+
     // Display options
     option1.textContent = "A. " + currentQuestion.options.a;
     option2.textContent = "B. " + currentQuestion.options.b;
@@ -65,25 +87,38 @@ function displayQuestion(){
 }
 displayQuestion();
 
-const submitButton = document.querySelector(".submit-btn");
-const answerOptions = document.querySelectorAll('input[name="answer"]');
-
 submitButton.addEventListener("click",function(){
     const selectedAnswer = Array.from(answerOptions).find(option => option.checked); //gives selected radio input
     const feedbackElement = document.querySelector("#feedback");
-    if(!selectedAnswer)
-    {
+
+    if(!selectedAnswer) {
         console.log("Please select an answer!");
     }
-    else
-    {
+    else {
+        const correctOption = Array.from(answerOptions).find(
+            option => option.value.toLowerCase() === currentQuestion.correctAnswer
+        );
+        correctOption.parentElement.classList.add("correct");
+
         if (selectedAnswer.value.toLowerCase() === currentQuestion.correctAnswer) {
             feedbackElement.textContent = "Success 😀 Answer is correct!";
         }
         else {
             feedbackElement.textContent = "Fail 😞 Answer is wrong!";
+            selectedAnswer.parentElement.classList.add("incorrect");
         }
+
         const explanationElement = document.querySelector("#explanation");
         explanationElement.textContent = currentQuestion.explanation;
+
+        setTimeout(function() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                displayQuestion();
+            }
+            else {
+                console.log("Quiz completed!");
+            }
+        }, 5000);
     }
-});
+}); 

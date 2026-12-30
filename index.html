@@ -23,12 +23,11 @@
 
         <div class="quiz-screen hidden">
             <div class="quiz-header">
-                <h2>Question 1</h2>
+                <h2 id="question-number">Question 1</h2>
                 <p>Time: 00:30</p>
             </div>
             <div class="progress-container">
-                <div class="progress-bar"></div>
-
+                <div class="progress-bar" id="progress-bar"></div>
             </div>
             <div class="question-card">
                 <h2 id="question">What is the output of this code?</h2>
@@ -55,6 +54,7 @@ console.log(x++);</code></pre>
                 <button class="submit-btn">Submit Answer</button>
                 <p id="feedback"></p>
                 <p id="explanation"></p>
+                <button id="next-btn" class="hidden">Next Question</button>
             </div>
 
         </div>

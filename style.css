@@ -48,7 +48,6 @@ button:active {
     width: 100%;
     align-items: stretch;
     justify-content: flex-start;
-    min-height: calc(100vh - 60px);
     min-height: calc(100dvh - 60px);
 }
 
@@ -91,9 +90,11 @@ button:active {
     display: none;
 }
 
+/* Quiz layout */
+
 .quiz-screen {
     width: 100%;
-    max-width: 750px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
@@ -122,48 +123,59 @@ button:active {
     height: 8px;
     background-color: #E6DDF2;
     border-radius: 10px;
-    margin: 15px 0 25px;
+    margin: 15px 0 20px;
     overflow: hidden;
 }
 
 .progress-bar {
-    width: 10%;
+    width: 0%;
     height: 100%;
     background-color: #5B3B88;
     border-radius: 10px;
+    transition: width 0.3s ease;
 }
+
+/* Question card */
 
 .question-card {
     background-color: white;
-    padding: 30px;
+    padding: 20px 24px;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(57, 36, 95, 0.12);
 }
 
+.question-card h2 {
+    font-size: 24px;
+    margin: 0 0 12px;
+}
+
 .question-card pre {
     background-color: #F5F1FA;
-    padding: 20px;
+    padding: 12px 16px;
+    margin: 0 0 14px;
     border-radius: 8px;
     overflow-x: auto;
+    font-size: 14px;
 }
 
 .options {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
 }
 
 .option {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 15px;
+    padding: 10px 14px;
     background-color: #F5F1FA;
     color: #39245F;
     border: 1px solid #E6DDF2;
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.3s;
+    font-size: 16px;
 }
 
 .option:hover {
@@ -181,8 +193,34 @@ button:active {
     background-color: #D5C5E8;
 }
 
+.option:has(input:checked).incorrect {
+    background-color: #F5C6CB;
+    border: 1px solid red;
+}
+
+.option:has(input:checked).correct {
+    background-color: #C8E6C9;
+    border: 1px solid green;
+}
+
+.correct {
+    background-color: #BDE5C8;
+    border: 1px solid green;
+}
+
+.incorrect {
+    background-color: #F5C6CB;
+    border: 1px solid red;
+}
+
 .submit-btn {
-    margin-top: 20px;
+    margin-top: 14px;
+}
+
+#feedback,
+#explanation {
+    font-size: 16px;
+    margin: 8px 0 0;
 }
 
 /* Mobile responsive design */
@@ -263,12 +301,4 @@ button:active {
         margin-top: 0;
         padding: 14px;
     }
-}
-.correct{
-    background-color: #BDE5C8;
-    border: 1px solid green;
-}
-.incorrect{
-    background-color: #F5C6CB;
-    border: 1px solid red;
 }

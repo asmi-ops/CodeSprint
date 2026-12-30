@@ -31,29 +31,30 @@
 
             </div>
             <div class="question-card">
-                <h2>What is the output of this code?</h2>
-                <pre><code>let x = 5;
+                <h2 id="question">What is the output of this code?</h2>
+                <pre><code id="code-snippet">let x = 5;
 console.log(x++);</code></pre>
                 <div class="options">
                     <label class="option">
                         <input type="radio" name="answer" value="A">
-                        <span>A. 5</span>
+                        <span id="a" >A. 5</span>
                     </label>
                     <label class="option">
                         <input type="radio" name="answer" value="B">
-                        <span>B. 6</span>
+                        <span id="b">B. 6</span>
                     </label>
                     <label class="option">
                         <input type="radio" name="answer" value="C">
-                        <span>C. 4</span>
+                        <span id="c">C. 4</span>
                     </label>
                     <label class="option">
                         <input type="radio" name="answer" value="D">
-                        <span>D. Error</span>
+                        <span id="d">D. Error</span>
                     </label>
                 </div>
-
                 <button class="submit-btn">Submit Answer</button>
+                <p id="feedback"></p>
+                <p id="explanation"></p>
             </div>
 
         </div>

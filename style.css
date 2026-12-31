@@ -36,7 +36,7 @@ button:active {
 }
 
 .hidden {
-    display: none;
+    display: none !important;
 }
 
 
@@ -429,3 +429,105 @@ button:active {
         padding: 14px;
     }
 }
+
+
+/* =========================================
+   DIFFICULTY SELECTOR
+========================================= */
+
+.difficulty-options {
+    position: relative;
+    display: flex;
+    width: 100%;
+    background-color: #E6DDF2;
+    padding: 5px;
+    border-radius: 16px;
+}
+
+/* Sliding purple background */
+.toggle-slider {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: calc((100% - 10px) / 3);
+    height: calc(100% - 10px);
+    background-color: #5B3B88;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+    z-index: 0;
+}
+
+/* Difficulty buttons */
+.difficulty-btn {
+    position: relative;
+    z-index: 1;
+
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background-color: transparent;
+    color: #39245F;
+
+    padding: 12px 8px;
+    border-radius: 12px;
+    box-shadow: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Icons */
+.difficulty-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Selected button text and icon */
+.difficulty-btn.selected {
+    color: white;
+}
+
+/* Disable normal button hover styling */
+.difficulty-btn:hover {
+    background-color: transparent;
+    color: #39245F;
+}
+
+.difficulty-btn.selected:hover {
+    color: white;
+}
+
+.difficulty-section {
+    width: 100%;
+    max-width: 420px;
+}
+
+.difficulty-options {
+    box-sizing: border-box;
+}
+
+.difficulty-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 12px 4px;
+    transition: color 0.45s;
+}
+
+.difficulty-btn iconify-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+}
+
+.toggle-slider {
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.difficulty-options {
+    touch-action: pan-y;   /* sideways swipes move the slider */
+    user-select: none;     /* stops text highlighting while dragging */
+}
+

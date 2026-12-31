@@ -1,73 +1,117 @@
+
 <!DOCTYPE html>
 <html>
     <head>
         <title>CodeSprint</title>
         <link rel="stylesheet" href="style.css">
         <script src="script.js" defer></script>
+        <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
+
     <body>
-    <div class="quiz-container">
-        <div class="review-screen hidden">
-            <h2>Review Your Answers</h2>
-            <div id="review-questions">
-                <!-- Incorrect questions will appear here -->
-            </div>
-            <button id="review-back-btn">Back</button>
-        </div>        
-        <div class="top-bar">
-            <div class="high-scores" id="high-scores">View High Scores</div>
-        </div>
+        <div class="quiz-container">
 
-        <div class="welcome-content">
-            <h1>CodeSprint</h1>
-            <p>Learning to code one question at a time</p>
-            <button id="start-btn">Start Quiz</button>
-        </div>
-
-        <div class="quiz-screen hidden">
-            <div class="quiz-header">
-                <h2 id="question-number">Question 1</h2>
-                <div class="timer">Time: 00:00</div>
-            </div>
-            <div class="progress-container">
-                <div class="progress-bar" id="progress-bar"></div>
-            </div>
-            <div class="question-card">
-                <h2 id="question">What is the output of this code?</h2>
-                <pre><code id="code-snippet">let x = 5;
-console.log(x++);</code></pre>
-                <div class="options">
-                    <label class="option">
-                        <input type="radio" name="answer" value="A">
-                        <span id="a" >A. 5</span>
-                    </label>
-                    <label class="option">
-                        <input type="radio" name="answer" value="B">
-                        <span id="b">B. 6</span>
-                    </label>
-                    <label class="option">
-                        <input type="radio" name="answer" value="C">
-                        <span id="c">C. 4</span>
-                    </label>
-                    <label class="option">
-                        <input type="radio" name="answer" value="D">
-                        <span id="d">D. Error</span>
-                    </label>
+            <div class="review-screen hidden">
+                <h2>Review Your Answers</h2>
+                <div id="review-questions">
+                    <!-- Incorrect questions will appear here -->
                 </div>
-                <button class="submit-btn">Submit Answer</button>
-                <p id="feedback"></p>
-                <p id="explanation"></p>
-                <button id="next-btn" class="hidden">Next Question</button>
+                <button id="review-back-btn">Back</button>
             </div>
+
+            <div class="top-bar">
+                <div class="high-scores" id="high-scores">View High Scores</div>
+            </div>
+
+            <div class="welcome-content">
+                <h1>CodeSprint</h1>
+                <p>Learning to code one question at a time</p>
+
+                <div class="difficulty-section">
+                    <h3>Choose your challenge</h3>
+
+                    <div class="difficulty-options">
+
+                        <!-- Moving background -->
+                        <div class="toggle-slider"></div>
+
+                        <button class="difficulty-btn selected" type="button" data-difficulty="Easy">
+                            <iconify-icon icon="solar:leaf-linear"></iconify-icon>
+                            <span>Easy</span>
+                        </button>
+
+                        <button class="difficulty-btn" type="button" data-difficulty="Intermediate">
+                            <iconify-icon icon="solar:bolt-linear"></iconify-icon>
+                            <span>Intermediate</span>
+                        </button>
+
+                        <button class="difficulty-btn" type="button" data-difficulty="Hard">
+                            <iconify-icon icon="solar:flame-linear"></iconify-icon>
+                            <span>Hard</span>
+                        </button>
+
+                    </div>
+                </div>
+
+                <button id="start-btn">Start Quiz</button>
+            </div>
+
+            <div class="quiz-screen hidden">
+                <div class="quiz-header">
+                    <h2 id="question-number">Question 1</h2>
+                    <div class="timer">Time: 00:00</div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+
+                <div class="question-card">
+                    <h2 id="question">What is the output of this code?</h2>
+
+                    <pre><code id="code-snippet">let x = 5;
+console.log(x++);</code></pre>
+
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="answer" value="A">
+                            <span id="a">A. 5</span>
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="answer" value="B">
+                            <span id="b">B. 6</span>
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="answer" value="C">
+                            <span id="c">C. 4</span>
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="answer" value="D">
+                            <span id="d">D. Error</span>
+                        </label>
+                    </div>
+
+                    <button class="submit-btn">Submit Answer</button>
+
+                    <p id="feedback"></p>
+                    <p id="explanation"></p>
+
+                    <button id="next-btn" class="hidden">Next Question</button>
+                </div>
+            </div>
+
+            <div class="results-screen hidden">
+                <h1>Quiz Completed!🎉</h1>
+                <h2 id="final-score"></h2>
+                <button id="review-btn">Review Answers</button>
+                <button id="play-again-btn">Play Again</button>
+            </div>
+
         </div>
-        <div class="results-screen hidden">
-            <h1>Quiz Completed!🎉</h1>
-            <h2 id="final-score"></h2>
-            <button id="review-btn">Review Answers</button>
-            <button id="play-again-btn">Play Again</button>
-        </div>
-    </div>
-</body>
+    </body>
 </html>

@@ -87,6 +87,12 @@ let highscore = 0;
 
 let wronganswers = [];
 
+// Difficulty timer durations
+const difficultyTimes = {
+    Easy: 20,
+    Intermediate: 15,
+    Hard: 10
+};
 
 /* =========================================
    4. QUIZ FUNCTIONS
@@ -95,7 +101,7 @@ let wronganswers = [];
 // Display question
 function displayQuestion(){
     answered = false;
-    timeLeft = 20;
+    timeLeft = difficultyTimes[selectedDifficulty];
     startTimer();
 
     // Resetting previous questions
@@ -305,4 +311,79 @@ playAgainButton.addEventListener("click", function() {
     quizScreen.classList.remove("hidden");
 
     displayQuestion();
+});
+
+// Difficulty toggle (tap or drag)
+const difficultyButtons = document.querySelectorAll(".difficulty-btn");
+const difficultyTrack = document.querySelector(".difficulty-options");
+const slider = document.querySelector(".toggle-slider");
+
+let selectedDifficulty = "Easy";
+let currentIndex = 0;
+let startIndex = 0;
+let startX = null;
+let dragging = false;
+
+// Colour the text of one button and remember the choice
+function highlight(index) {
+    currentIndex = index;
+    difficultyButtons.forEach(function(button, i) {
+        button.classList.toggle("selected", i === index);
+    });
+    selectedDifficulty = difficultyButtons[index].dataset.difficulty;
+}
+
+// Highlight a button and move the slider under it
+function selectDifficulty(index) {
+    highlight(index);
+    slider.style.transform = "translateX(" + (index * 100) + "%)";
+}
+
+difficultyButtons.forEach(function(button, index) {
+    button.addEventListener("click", function() {
+        selectDifficulty(index);
+    });
+});
+
+difficultyTrack.addEventListener("pointerdown", function(event) {
+    startX = event.clientX;
+    startIndex = currentIndex;
+});
+
+difficultyTrack.addEventListener("pointermove", function(event) {
+    if (startX === null || event.buttons === 0) return;
+
+    // Ignore tiny movements so a tap still counts as a tap
+    if (!dragging && Math.abs(event.clientX - startX) < 6) return;
+
+    if (!dragging) {
+        dragging = true;
+        difficultyTrack.setPointerCapture(event.pointerId);
+        slider.style.transition = "none"; // follow the finger instantly
+    }
+
+    const width = slider.offsetWidth;
+    const left = difficultyTrack.getBoundingClientRect().left + 5;
+    let position = event.clientX - left - width / 2;
+    position = Math.max(0, Math.min(position, width * 2));
+
+    slider.style.transform = "translateX(" + position + "px)";
+    highlight(Math.round(position / width));
+});
+
+function endDrag(index) {
+    if (dragging) {
+        slider.style.transition = "";
+        selectDifficulty(index);
+    }
+    dragging = false;
+    startX = null;
+}
+
+difficultyTrack.addEventListener("pointerup", function() {
+    endDrag(currentIndex); // snap to the nearest button
+});
+
+difficultyTrack.addEventListener("pointercancel", function() {
+    endDrag(startIndex); // the phone took over, so go back
 });

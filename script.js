@@ -11,7 +11,7 @@ const resultScreen = document.querySelector(".results-screen");
 const reviewScreen = document.querySelector(".review-screen");
 
 // Timer and high scores
-const topTimer = document.querySelector(".top-bar .timer");
+const topTimer = document.querySelector(".quiz-header .timer");
 const highScoreButton = document.querySelector("#high-scores");
 
 // Quiz elements
@@ -95,6 +95,8 @@ let wronganswers = [];
 // Display question
 function displayQuestion(){
     answered = false;
+    timeLeft = 20;
+    startTimer();
 
     // Resetting previous questions
     answerOptions.forEach(option => {
@@ -131,6 +133,24 @@ function updateTimerDisplay() {
     topTimer.textContent = "Time: 00:" + String(timeLeft).padStart(2, "0");
 }
 
+function startTimer() {
+    clearInterval(timerInterval);
+
+    updateTimerDisplay();
+
+    timerInterval = setInterval(function() {
+        timeLeft--;
+
+        updateTimerDisplay();
+        console.log("Time left:", timeLeft);
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            // We'll handle time running out next.
+        }
+    }, 1000);
+}
+
 
 /* =========================================
    5. QUIZ EVENT LISTENERS
@@ -140,8 +160,10 @@ function updateTimerDisplay() {
 startButton.addEventListener("click", function() {
     welcomeScreen.classList.add("hidden");
     quizScreen.classList.remove("hidden");
-    topTimer.classList.add("hidden");
+    topTimer.classList.remove("hidden");
     highScoreButton.classList.add("hidden");
+
+    displayQuestion();
 });
 
 // Submit answer
@@ -158,6 +180,8 @@ submitButton.addEventListener("click",function(){
     }
     else {
         answered = true;
+
+        clearInterval(timerInterval);
 
         answerOptions.forEach(option => {
             option.disabled = true;
@@ -234,14 +258,14 @@ reviewButton.addEventListener("click", function() {
 
     reviewQuestions.innerHTML = "";
 
-    wronganswers.forEach(function(question, index) {
-        const reviewCard = document.createElement("div");
-        reviewCard.classList.add("review-card");
+    if (wronganswers.length === 0) {
+        reviewQuestions.textContent = "Great job! You answered every question correctly. 🎉";
+    }
+    else {
+        wronganswers.forEach(function(question, index) {
+            const reviewCard = document.createElement("div");
+            reviewCard.classList.add("review-card");
 
-        if (wronganswers.length === 0) {
-            reviewQuestions.textContent = "Great job! You answered every question correctly. 🎉";
-        }
-        else {
             const questionHeading = document.createElement("h3");
             questionHeading.textContent = (index + 1) + ". " + question.question;
 
@@ -260,8 +284,8 @@ reviewButton.addEventListener("click", function() {
             reviewCard.appendChild(explanation);
 
             reviewQuestions.appendChild(reviewCard);
-        }
-    });
+        });
+    }
 });
 
 // Back from review
@@ -282,10 +306,3 @@ playAgainButton.addEventListener("click", function() {
 
     displayQuestion();
 });
-
-
-/* =========================================
-   INITIALIZE QUIZ
-========================================= */
-
-displayQuestion();

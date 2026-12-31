@@ -1,15 +1,42 @@
+
+/* =========================================
+   1. DOM ELEMENTS
+========================================= */
+
+// Main screens and navigation
 const startButton = document.querySelector("#start-btn");
 const welcomeScreen = document.querySelector(".welcome-content");
 const quizScreen = document.querySelector(".quiz-screen");
-const topTimer = document.querySelector(".top-bar .timer");
+const resultScreen = document.querySelector(".results-screen");
+const reviewScreen = document.querySelector(".review-screen");
 
+// Timer and high scores
+const topTimer = document.querySelector(".top-bar .timer");
 const highScoreButton = document.querySelector("#high-scores");
-startButton.addEventListener("click", function() {
-    welcomeScreen.classList.add("hidden");
-    quizScreen.classList.remove("hidden");
-    topTimer.classList.add("hidden");
-    highScoreButton.classList.add("hidden");
-});
+
+// Quiz elements
+const questionElement = document.querySelector("#question");
+const codeSnippet = document.querySelector("#code-snippet");
+const option1 = document.querySelector("#a");
+const option2 = document.querySelector("#b");
+const option3 = document.querySelector("#c");
+const option4 = document.querySelector("#d");
+const questionNumber = document.querySelector("#question-number");
+const progressBar = document.querySelector("#progress-bar");
+const finalScore = document.querySelector("#final-score");
+const submitButton = document.querySelector(".submit-btn");
+const answerOptions = document.querySelectorAll('input[name="answer"]');
+
+// Review elements
+const reviewQuestions = document.querySelector("#review-questions");
+const reviewButton = document.querySelector("#review-btn");
+const reviewBackButton = document.querySelector("#review-back-btn");
+const playAgainButton = document.querySelector("#play-again-btn");
+
+
+/* =========================================
+   2. QUESTION BANK
+========================================= */
 
 // Array of questions (temporary)
 const questions = [
@@ -43,28 +70,35 @@ printf("%d", x);`,
     }
 ];
 
-const questionElement = document.querySelector("#question");
-const codeSnippet = document.querySelector("#code-snippet");
-const option1 = document.querySelector("#a");
-const option2 = document.querySelector("#b");
-const option3 = document.querySelector("#c");
-const option4 = document.querySelector("#d");
-const questionNumber = document.querySelector("#question-number");
-const progressBar = document.querySelector("#progress-bar");
-const resultScreen = document.querySelector(".results-screen");
-const finalScore = document.querySelector("#final-score");
+
+/* =========================================
+   3. GAME VARIABLES
+========================================= */
 
 let currentQuestionIndex = 0;
 let currentQuestion = questions[currentQuestionIndex];
+let answered = false;
 
-const submitButton = document.querySelector(".submit-btn");
-const answerOptions = document.querySelectorAll('input[name="answer"]');
+let timeLeft = 20;
+let timerInterval;
+
+let count = 0;
+let highscore = 0;
+
+let wronganswers = [];
+
+
+/* =========================================
+   4. QUIZ FUNCTIONS
+========================================= */
 
 // Display question
 function displayQuestion(){
     answered = false;
+
     // Resetting previous questions
     answerOptions.forEach(option => {
+        option.disabled = false;
         option.checked = false;
         option.parentElement.classList.remove("correct", "incorrect");
     });
@@ -74,6 +108,7 @@ function displayQuestion(){
 
     // Update question number
     questionNumber.textContent = "Question " + (currentQuestionIndex + 1);
+
     // Update progress bar
     progressBar.style.width = (currentQuestionIndex / questions.length) * 100 + "%";
 
@@ -90,27 +125,50 @@ function displayQuestion(){
     option3.textContent = "C. " + currentQuestion.options.c;
     option4.textContent = "D. " + currentQuestion.options.d;
 }
-displayQuestion();
 
-let count = 0;
-let highscore = 0;
+// Display timer
+function updateTimerDisplay() {
+    topTimer.textContent = "Time: 00:" + String(timeLeft).padStart(2, "0");
+}
 
+
+/* =========================================
+   5. QUIZ EVENT LISTENERS
+========================================= */
+
+// Start quiz
+startButton.addEventListener("click", function() {
+    welcomeScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
+    topTimer.classList.add("hidden");
+    highScoreButton.classList.add("hidden");
+});
+
+// Submit answer
 submitButton.addEventListener("click",function(){
     if(answered){
         return;
     }
-    const selectedAnswer = Array.from(answerOptions).find(option => option.checked); //gives selected radio input
+
+    const selectedAnswer = Array.from(answerOptions).find(option => option.checked);
     const feedbackElement = document.querySelector("#feedback");
 
     if(!selectedAnswer) {
-        console.log("Please select an answer!");
+        feedbackElement.textContent = "Please select an answer first!";
     }
     else {
         answered = true;
+
+        answerOptions.forEach(option => {
+            option.disabled = true;
+        });
+
         progressBar.style.width = ((currentQuestionIndex + 1) / questions.length) * 100 + "%";
+
         const correctOption = Array.from(answerOptions).find(
             option => option.value.toLowerCase() === currentQuestion.correctAnswer
         );
+
         correctOption.parentElement.classList.add("correct");
 
         if (selectedAnswer.value.toLowerCase() === currentQuestion.correctAnswer) {
@@ -128,6 +186,7 @@ submitButton.addEventListener("click",function(){
 
         setTimeout(function() {
             currentQuestionIndex++;
+
             if (currentQuestionIndex < questions.length) {
                 displayQuestion();
             }
@@ -135,8 +194,9 @@ submitButton.addEventListener("click",function(){
                 console.log("Quiz completed!");
                 console.log(count);
 
-                let savedScore = Number(localStorage.getItem("highscore"));
-                if (count > savedScore) {
+                let savedScore = localStorage.getItem("highscore");
+
+                if (savedScore === null || count > Number(savedScore)) {
                     localStorage.setItem("highscore", count);
                 }
 
@@ -144,15 +204,17 @@ submitButton.addEventListener("click",function(){
                 resultScreen.classList.remove("hidden");
                 highScoreButton.classList.remove("hidden");
                 finalScore.textContent = "Your Score: "+ count +"/"+ questions.length;
-
             }
         }, 3000);
     }
-}); 
+});
 
-//To let users review wrong answers at the end
-let wronganswers = [];
 
+/* =========================================
+   6. RESULTS AND REVIEW
+========================================= */
+
+// View high scores
 highScoreButton.addEventListener("click", function() {
     let savedScore = localStorage.getItem("highscore");
 
@@ -164,11 +226,7 @@ highScoreButton.addEventListener("click", function() {
     }
 });
 
-const reviewScreen = document.querySelector(".review-screen");
-const reviewQuestions = document.querySelector("#review-questions");
-const reviewButton = document.querySelector("#review-btn");
-const reviewBackButton = document.querySelector("#review-back-btn");
-
+// Review answers
 reviewButton.addEventListener("click", function() {
     resultScreen.classList.add("hidden");
     reviewScreen.classList.remove("hidden");
@@ -177,38 +235,57 @@ reviewButton.addEventListener("click", function() {
     reviewQuestions.innerHTML = "";
 
     wronganswers.forEach(function(question, index) {
-    const reviewCard = document.createElement("div");
-    reviewCard.classList.add("review-card");
-    
-    if (wronganswers.length === 0) {
-    reviewQuestions.textContent = "Great job! You answered every question correctly. 🎉";
-    }
-    else {
-    const questionHeading = document.createElement("h3");
-    questionHeading.textContent = (index + 1) + ". " + question.question;
+        const reviewCard = document.createElement("div");
+        reviewCard.classList.add("review-card");
 
-    const code = document.createElement("pre");
-    code.textContent = question.code;
+        if (wronganswers.length === 0) {
+            reviewQuestions.textContent = "Great job! You answered every question correctly. 🎉";
+        }
+        else {
+            const questionHeading = document.createElement("h3");
+            questionHeading.textContent = (index + 1) + ". " + question.question;
 
-    const correctAnswer = document.createElement("p");
-    correctAnswer.textContent = "Correct Answer: " + question.correctAnswer.toUpperCase() + ". " + question.options[question.correctAnswer];
+            const code = document.createElement("pre");
+            code.textContent = question.code;
 
-    const explanation = document.createElement("p");
-    explanation.textContent = "Explanation: " + question.explanation;
+            const correctAnswer = document.createElement("p");
+            correctAnswer.textContent = "Correct Answer: " + question.correctAnswer.toUpperCase() + ". " + question.options[question.correctAnswer];
 
-    reviewCard.appendChild(questionHeading);
-    reviewCard.appendChild(code);
-    reviewCard.appendChild(correctAnswer);
-    reviewCard.appendChild(explanation);
+            const explanation = document.createElement("p");
+            explanation.textContent = "Explanation: " + question.explanation;
 
-    reviewQuestions.appendChild(reviewCard);
-    }
+            reviewCard.appendChild(questionHeading);
+            reviewCard.appendChild(code);
+            reviewCard.appendChild(correctAnswer);
+            reviewCard.appendChild(explanation);
+
+            reviewQuestions.appendChild(reviewCard);
+        }
+    });
 });
-});
 
+// Back from review
 reviewBackButton.addEventListener("click", function() {
     reviewScreen.classList.add("hidden");
     resultScreen.classList.remove("hidden");
     highScoreButton.classList.remove("hidden");
 });
 
+// Play again
+playAgainButton.addEventListener("click", function() {
+    currentQuestionIndex = 0;
+    count = 0;
+    wronganswers = [];
+
+    resultScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
+
+    displayQuestion();
+});
+
+
+/* =========================================
+   INITIALIZE QUIZ
+========================================= */
+
+displayQuestion();

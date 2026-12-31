@@ -3,10 +3,12 @@ const welcomeScreen = document.querySelector(".welcome-content");
 const quizScreen = document.querySelector(".quiz-screen");
 const topTimer = document.querySelector(".top-bar .timer");
 
+const highScoreButton = document.querySelector("#high-scores");
 startButton.addEventListener("click", function() {
     welcomeScreen.classList.add("hidden");
     quizScreen.classList.remove("hidden");
     topTimer.classList.add("hidden");
+    highScoreButton.classList.add("hidden");
 });
 
 // Array of questions (temporary)
@@ -49,6 +51,8 @@ const option3 = document.querySelector("#c");
 const option4 = document.querySelector("#d");
 const questionNumber = document.querySelector("#question-number");
 const progressBar = document.querySelector("#progress-bar");
+const resultScreen = document.querySelector(".results-screen");
+const finalScore = document.querySelector("#final-score");
 
 let currentQuestionIndex = 0;
 let currentQuestion = questions[currentQuestionIndex];
@@ -58,6 +62,7 @@ const answerOptions = document.querySelectorAll('input[name="answer"]');
 
 // Display question
 function displayQuestion(){
+    answered = false;
     // Resetting previous questions
     answerOptions.forEach(option => {
         option.checked = false;
@@ -70,7 +75,7 @@ function displayQuestion(){
     // Update question number
     questionNumber.textContent = "Question " + (currentQuestionIndex + 1);
     // Update progress bar
-    progressBar.style.width = ((currentQuestionIndex + 1) / questions.length) * 100 + "%";
+    progressBar.style.width = (currentQuestionIndex / questions.length) * 100 + "%";
 
     // Clear previous feedback and explanation
     document.querySelector("#feedback").textContent = "";
@@ -87,7 +92,13 @@ function displayQuestion(){
 }
 displayQuestion();
 
+let count = 0;
+let highscore = 0;
+
 submitButton.addEventListener("click",function(){
+    if(answered){
+        return;
+    }
     const selectedAnswer = Array.from(answerOptions).find(option => option.checked); //gives selected radio input
     const feedbackElement = document.querySelector("#feedback");
 
@@ -95,6 +106,8 @@ submitButton.addEventListener("click",function(){
         console.log("Please select an answer!");
     }
     else {
+        answered = true;
+        progressBar.style.width = ((currentQuestionIndex + 1) / questions.length) * 100 + "%";
         const correctOption = Array.from(answerOptions).find(
             option => option.value.toLowerCase() === currentQuestion.correctAnswer
         );
@@ -102,10 +115,12 @@ submitButton.addEventListener("click",function(){
 
         if (selectedAnswer.value.toLowerCase() === currentQuestion.correctAnswer) {
             feedbackElement.textContent = "Success 😀 Answer is correct!";
+            count++;
         }
         else {
             feedbackElement.textContent = "Fail 😞 Answer is wrong!";
             selectedAnswer.parentElement.classList.add("incorrect");
+            wronganswers.push(currentQuestion);
         }
 
         const explanationElement = document.querySelector("#explanation");
@@ -118,7 +133,82 @@ submitButton.addEventListener("click",function(){
             }
             else {
                 console.log("Quiz completed!");
+                console.log(count);
+
+                let savedScore = Number(localStorage.getItem("highscore"));
+                if (count > savedScore) {
+                    localStorage.setItem("highscore", count);
+                }
+
+                quizScreen.classList.add("hidden");
+                resultScreen.classList.remove("hidden");
+                highScoreButton.classList.remove("hidden");
+                finalScore.textContent = "Your Score: "+ count +"/"+ questions.length;
+
             }
-        }, 5000);
+        }, 3000);
     }
 }); 
+
+//To let users review wrong answers at the end
+let wronganswers = [];
+
+highScoreButton.addEventListener("click", function() {
+    let savedScore = localStorage.getItem("highscore");
+
+    if (savedScore === null) {
+        alert("No high scores yet! Complete a quiz first.");
+    }
+    else {
+        alert("Your High Score: " + savedScore + "/" + questions.length);
+    }
+});
+
+const reviewScreen = document.querySelector(".review-screen");
+const reviewQuestions = document.querySelector("#review-questions");
+const reviewButton = document.querySelector("#review-btn");
+const reviewBackButton = document.querySelector("#review-back-btn");
+
+reviewButton.addEventListener("click", function() {
+    resultScreen.classList.add("hidden");
+    reviewScreen.classList.remove("hidden");
+    highScoreButton.classList.add("hidden");
+
+    reviewQuestions.innerHTML = "";
+
+    wronganswers.forEach(function(question, index) {
+    const reviewCard = document.createElement("div");
+    reviewCard.classList.add("review-card");
+    
+    if (wronganswers.length === 0) {
+    reviewQuestions.textContent = "Great job! You answered every question correctly. 🎉";
+    }
+    else {
+    const questionHeading = document.createElement("h3");
+    questionHeading.textContent = (index + 1) + ". " + question.question;
+
+    const code = document.createElement("pre");
+    code.textContent = question.code;
+
+    const correctAnswer = document.createElement("p");
+    correctAnswer.textContent = "Correct Answer: " + question.correctAnswer.toUpperCase() + ". " + question.options[question.correctAnswer];
+
+    const explanation = document.createElement("p");
+    explanation.textContent = "Explanation: " + question.explanation;
+
+    reviewCard.appendChild(questionHeading);
+    reviewCard.appendChild(code);
+    reviewCard.appendChild(correctAnswer);
+    reviewCard.appendChild(explanation);
+
+    reviewQuestions.appendChild(reviewCard);
+    }
+});
+});
+
+reviewBackButton.addEventListener("click", function() {
+    reviewScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
+    highScoreButton.classList.remove("hidden");
+});
+

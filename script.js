@@ -39,6 +39,18 @@ const playAgainButton = document.querySelector("#play-again-btn");
 ========================================= */
 
 // Array of questions (temporary)
+const questionBanks = {
+    C: cQuestions,
+    Java: javaQuestions,
+    Python: pythonQuestions,
+    JavaScript: javascriptQuestions,
+    HTML: htmlQuestions,
+    CSS: cssQuestions,
+    "C++": cppQuestions,
+    MATLAB: matlabQuestions
+};
+
+let selectedLanguage = null;
 let questions = cQuestions.Easy;
 
 /* =========================================
@@ -195,13 +207,23 @@ function showResults() {
 
 // Start quiz
 startButton.addEventListener("click", function() {
+
+        if (!selectedLanguage || !questionBanks[selectedLanguage]) {
+        alert("Please select a language first!");
+        return;
+    }
+
     welcomeScreen.classList.add("hidden");
     quizScreen.classList.remove("hidden");
     topTimer.classList.remove("hidden");
     highScoreButton.classList.add("hidden");
 
-    questions = cQuestions[selectedDifficulty];
-    
+    questions = questionBanks[selectedLanguage][selectedDifficulty];
+    // Reset quiz progress
+    currentQuestionIndex = 0;
+    count = 0;
+    wronganswers = [];
+
     displayQuestion();
 });
 
@@ -436,4 +458,39 @@ difficultyTrack.addEventListener("pointerup", function() {
 
 difficultyTrack.addEventListener("pointercancel", function() {
     endDrag(startIndex); // the phone took over, so go back
+});
+
+const languageCards = document.querySelectorAll(".language-card");
+const difficultySection = document.querySelector(".difficulty-section");
+const difficultyHeading = difficultySection.querySelector("h3");
+
+languageCards.forEach(function(card) {
+    card.addEventListener("click", function() {
+
+        const language = card.dataset.language;
+
+        // Check whether this language has questions
+        if (!questionBanks[language]) {
+            alert(language + " questions are coming soon!");
+            return;
+        }
+
+        // Remove selection from all cards
+        languageCards.forEach(function(c) {
+            c.classList.remove("selected");
+        });
+
+        // Select clicked card
+        card.classList.add("selected");
+
+        // Store selected language
+        selectedLanguage = language;
+
+        // Show difficulty section
+        difficultySection.classList.remove("hidden");
+
+        // Update heading
+        difficultyHeading.textContent =
+            language + " selected. How fast?";
+    });
 });

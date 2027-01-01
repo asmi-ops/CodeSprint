@@ -531,3 +531,142 @@ button:active {
     user-select: none;     /* stops text highlighting while dragging */
 }
 
+/* LANGUAGE SELECTION */
+/*
+- display: grid arranges the languages into rows and columns.
+- repeat(4, 1fr) creates four equal-width columns.
+- gap: 12px creates spacing between cards.
+- translateY(-5px) makes a card lift when hovered.
+- .selected will eventually highlight the chosen language.
+*/
+/* LANGUAGE SELECTION: KEYCAPS */
+.language-section {
+    width: 100%;
+    max-width: 880px;
+    margin: 24px auto;
+}
+
+.language-section h2 {
+    margin: 0 0 20px;
+    color: #39245F;
+    font-size: 22px;
+}
+
+.language-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px 16px;
+    padding-bottom: 8px; /* room for the key edges */
+}
+
+.language-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    min-width: 0;
+    min-height: 130px;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    background: linear-gradient(160deg, #FFFFFF, #E9DFFF);
+    color: #1A1030;
+    border: 2px solid #CDB8FF;
+    border-radius: 18px;
+    box-shadow: 0 8px 0 #A78BE8, 0 14px 20px rgba(26, 16, 48, 0.18);
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease,
+                background-color 0.2s, opacity 0.2s;
+    animation: key-rise 0.35s ease backwards;
+}
+
+/* Big code symbol on each key (follows your card order) */
+.language-card::before {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 36px;
+    color: #7C4DFF;
+}
+.language-card:nth-child(1)::before { content: "*p"; }
+.language-card:nth-child(2)::before { content: "::"; }
+.language-card:nth-child(3)::before { content: "{ }"; }
+.language-card:nth-child(4)::before { content: "=>"; }
+.language-card:nth-child(5)::before { content: ">>>"; }
+.language-card:nth-child(6)::before { content: "</>"; }
+.language-card:nth-child(7)::before { content: "#"; }
+.language-card:nth-child(8)::before { content: "[ ]"; }
+
+@media (hover: hover) {
+    .language-card:hover {
+        transform: translateY(-3px) rotate(-1.5deg);
+        background: linear-gradient(160deg, #FFFFFF, #DDCDFF);
+        color: #1A1030;
+        box-shadow: 0 11px 0 #A78BE8, 0 18px 24px rgba(26, 16, 48, 0.2);
+    }
+}
+
+/* Pressing and selected: the key goes down */
+.language-card:active,
+.language-card.selected {
+    opacity: 1;
+    transform: translateY(6px);
+    box-shadow: 0 2px 0 #3B1FA8, 0 0 0 5px rgba(124, 77, 255, 0.25);
+}
+
+.language-card.selected {
+    background: linear-gradient(160deg, #7C4DFF, #5B2FD6);
+    border-color: #7C4DFF;
+    color: #FFFFFF;
+    opacity: 1;
+    transform: translateY(4px);
+    box-shadow: 0 3px 0 #43218F,
+                0 6px 14px rgba(57, 36, 95, 0.15);
+}
+
+.language-card.selected::before {
+    color: #FFFFFF;
+}
+
+/* Fade the other keys once one is chosen */
+.language-options:has(.selected) .language-card:not(.selected) {
+    opacity: 0.8;
+}
+
+.language-card:focus-visible {
+    outline: 3px solid #1A1030;
+    outline-offset: 4px;
+}
+
+/* Keys rise in one after another */
+@keyframes key-rise {
+    from { opacity: 0; transform: translateY(20px); }
+}
+.language-card:nth-child(2) { animation-delay: 0.03s; }
+.language-card:nth-child(3) { animation-delay: 0.06s; }
+.language-card:nth-child(4) { animation-delay: 0.09s; }
+.language-card:nth-child(5) { animation-delay: 0.12s; }
+.language-card:nth-child(6) { animation-delay: 0.15s; }
+.language-card:nth-child(7) { animation-delay: 0.18s; }
+.language-card:nth-child(8) { animation-delay: 0.21s; }
+
+@media (max-width: 600px) {
+    .language-options {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 12px;
+    }
+    .language-card {
+        min-height: 104px;
+        padding: 10px 14px;
+    }
+    .language-card::before {
+        font-size: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .language-card {
+        animation: none;
+        transition: none;
+    }
+}

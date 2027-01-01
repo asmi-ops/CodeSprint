@@ -4,7 +4,16 @@
     <head>
         <title>CodeSprint</title>
         <link rel="stylesheet" href="style.css">
-        <script src="questions.js" defer></script>
+
+        <script src="questions/questions-c.js" defer></script>
+        <script src="questions/questions-cpp.js" defer></script>
+        <script src="questions/questions-java.js" defer></script>
+        <script src="questions/questions-javascript.js" defer></script>
+        <script src="questions/questions-python.js" defer></script>
+        <script src="questions/questions-html.js" defer></script>
+        <script src="questions/questions-css.js" defer></script>
+        <script src="questions/questions-matlab.js" defer></script>
+
         <script src="script.js" defer></script>
         <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
         <meta charset="UTF-8">
@@ -30,7 +39,48 @@
                 <h1>CodeSprint</h1>
                 <p>Learning to code one question at a time</p>
 
-                <div class="difficulty-section">
+                <!-- Language Selection -->
+                <div class="language-section">
+                    <h2>Choose your language</h2>
+
+                    <div class="language-options">
+
+                        <button class="language-card" type="button" data-language="C">
+                            <span>C</span>
+                        </button>
+
+                        <button class="language-card" type="button" data-language="C++">
+                            <span>C++</span>
+                        </button>
+
+                        <button class="language-card" type="button" data-language="Java">
+                            <span>Java</span>
+                        </button>
+
+                        <button class="language-card" type="button" data-language="JavaScript">
+                            <span>JavaScript</span>
+                        </button>
+
+                        <button class="language-card" type="button" data-language="Python">
+                            <span>Python</span>
+                        </button>
+
+                        <button class="language-card" type="button" data-language="HTML">
+                            <span>HTML</span>
+                        </button>
+
+                        <button class="language-card" type="button" data-language="CSS">
+                            <span>CSS</span>
+                        </button>
+
+                        <button class="language-card" type="button" data-language="MATLAB">
+                            <span>MATLAB</span>
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="difficulty-section hidden">
                     <h3>Choose your challenge</h3>
 
                     <div class="difficulty-options">

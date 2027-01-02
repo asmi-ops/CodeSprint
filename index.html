@@ -129,6 +129,7 @@
             </div>
 
             <div class="quiz-screen hidden">
+                <button type="button" class="back">← Back</button>
                 <div class="quiz-header">
                     <h2 id="question-number">Question 1</h2>
                     <div class="timer">Time: 00:00</div>
@@ -141,28 +142,27 @@
                 <div class="question-card">
                     <h2 id="question">What is the output of this code?</h2>
 
-                    <pre><code id="code-snippet">let x = 5;
-console.log(x++);</code></pre>
+                    <pre><code id="code-snippet"></code></pre>
 
                     <div class="options">
                         <label class="option">
                             <input type="radio" name="answer" value="A">
-                            <span id="a">A. 5</span>
+                            <span id="a"></span>
                         </label>
 
                         <label class="option">
                             <input type="radio" name="answer" value="B">
-                            <span id="b">B. 6</span>
+                            <span id="b"></span>
                         </label>
 
                         <label class="option">
                             <input type="radio" name="answer" value="C">
-                            <span id="c">C. 4</span>
+                            <span id="c"></span>
                         </label>
 
                         <label class="option">
                             <input type="radio" name="answer" value="D">
-                            <span id="d">D. Error</span>
+                            <span id="d"></span>
                         </label>
                     </div>
 
@@ -180,6 +180,7 @@ console.log(x++);</code></pre>
                 <h2 id="final-score"></h2>
                 <button id="review-btn">Review Answers</button>
                 <button id="play-again-btn">Play Again</button>
+                <button id="change-btn">Change Language / Difficulty</button>
             </div>
 
         </div>

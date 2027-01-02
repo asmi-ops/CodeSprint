@@ -3,6 +3,7 @@
 <html>
     <head>
         <title>CodeSprint</title>
+        <link rel="stylesheet" href="fonts.css">
         <link rel="stylesheet" href="style.css">
 
         <script src="questions/questions-c.js" defer></script>
@@ -15,6 +16,7 @@
         <script src="questions/questions-matlab.js" defer></script>
 
         <script src="script.js" defer></script>
+        <script src="design.js" defer></script>
         <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,8 +38,18 @@
             </div>
 
             <div class="welcome-content">
-                <h1>CodeSprint</h1>
-                <p>Learning to code one question at a time</p>
+
+                <!-- Step 1: start screen -->
+                <section class="step step-home">
+                    <h1>CodeSprint</h1>
+                    <p>Learning to code one question at a time</p>
+                    <div class="board mini" aria-hidden="true"></div>
+                    <button type="button" class="big" id="go-language">Choose a language</button>
+                </section>
+
+                <!-- Step 2: language -->
+                <section class="step step-language hidden">
+                    <button type="button" class="back">← Back</button>
 
                 <!-- Language Selection -->
                 <div class="language-section">
@@ -80,7 +92,13 @@
                     </div>
                 </div>
 
-                <div class="difficulty-section hidden">
+                </section>
+
+                <!-- Step 3: difficulty and start -->
+                <section class="step step-speed hidden">
+                    <button type="button" class="back">← Back</button>
+
+                <div class="difficulty-section">
                     <h3>Choose your challenge</h3>
 
                     <div class="difficulty-options">
@@ -106,7 +124,8 @@
                     </div>
                 </div>
 
-                <button id="start-btn">Start Quiz</button>
+                <button id="start-btn" class="big">Start Quiz</button>
+                </section>
             </div>
 
             <div class="quiz-screen hidden">

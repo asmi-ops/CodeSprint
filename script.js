@@ -63,6 +63,7 @@ let answered = false;
 
 let timeLeft = 20;
 let timerInterval;
+let nextTimeout;
 
 let count = 0;
 let highscore = 0;
@@ -167,7 +168,7 @@ function startTimer() {
                     currentQuestion.explanation;
 
                 // Automatically move to next question
-                setTimeout(function() {
+                nextTimeout = setTimeout(function() {
                     currentQuestionIndex++;
 
                     if (currentQuestionIndex < questions.length) {
@@ -274,7 +275,7 @@ submitButton.addEventListener("click", function() {
         const explanationElement = document.querySelector("#explanation");
         explanationElement.textContent = currentQuestion.explanation;
 
-        setTimeout(function() {
+        nextTimeout = setTimeout(function() {
             currentQuestionIndex++;
 
             if (currentQuestionIndex < questions.length) {
